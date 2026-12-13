@@ -1,0 +1,6153 @@
+{
+  "id": "d78fed82-cdd8-58cf-993d-6f4fb9ed9b4d",
+  "revision": 0,
+  "last_node_id": 11,
+  "last_link_id": 14,
+  "nodes": [
+    {
+      "id": 10,
+      "type": "0ce3fdfb-789f-5159-9cbf-bec4cad5be02",
+      "title": "01  定人设",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        152,
+        106
+      ],
+      "order": 0,
+      "mode": 0,
+      "flags": {},
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "人设卡",
+          "type": "STRING",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "proxyWidgets": [],
+        "previewExposures": [],
+        "scInstruction": "先定人物身份、时代、气质和外观。确认固定特征与可变状态，形成彩稿依据。"
+      },
+      "color": "#436b82"
+    },
+    {
+      "id": 11,
+      "type": "e0629df3-a3d3-57f2-9f52-9d44a68b8eb4",
+      "title": "02  GPT Image 彩稿",
+      "pos": [
+        203,
+        0
+      ],
+      "size": [
+        187,
+        124
+      ],
+      "order": 1,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "人设卡",
+          "type": "STRING",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "肤色依据",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "彩色三视",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "proxyWidgets": [],
+        "previewExposures": [],
+        "scInstruction": "先选彩色正面，再补同人的斜侧与侧面。保留肤色近照，分别交给白模和上肤。"
+      },
+      "color": "#436b82"
+    },
+    {
+      "id": 1,
+      "type": "174d635b-e15e-5650-9bdb-88a10c3edad7",
+      "title": "03  GPT Image 白模",
+      "pos": [
+        426,
+        258
+      ],
+      "size": [
+        189,
+        120
+      ],
+      "order": 2,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "彩色三视",
+          "type": "STRING",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "白模三视",
+          "type": "STRING",
+          "links": [
+            4,
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "proxyWidgets": [],
+        "previewExposures": [],
+        "scInstruction": "逐张保留彩稿的真实机位、脸型和表情，生成均匀哑光白模图并回比。"
+      },
+      "color": "#436b82"
+    },
+    {
+      "id": 2,
+      "type": "67a82088-4def-599e-808c-1c38f100a703",
+      "title": "04A  Tripo 高模",
+      "pos": [
+        651,
+        146
+      ],
+      "size": [
+        180,
+        106
+      ],
+      "order": 3,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "白模三视",
+          "type": "STRING",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "high 0",
+          "type": "STRING",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "proxyWidgets": [],
+        "previewExposures": [],
+        "scInstruction": "由同源白模图获得高精参考。保留原始下载件，用于核对轮廓和弧面。"
+      },
+      "color": "#416e76"
+    },
+    {
+      "id": 3,
+      "type": "7dbd74bd-ea8c-51af-8a82-8568fe35dd1e",
+      "title": "04B  Tripo 低模",
+      "pos": [
+        651,
+        380
+      ],
+      "size": [
+        180,
+        106
+      ],
+      "order": 4,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "白模三视",
+          "type": "STRING",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ref 0",
+          "type": "STRING",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "proxyWidgets": [],
+        "previewExposures": [],
+        "scInstruction": "保留重拓扑和平滑后的低面底模，记录基线和增面预算。"
+      },
+      "color": "#416e76"
+    },
+    {
+      "id": 4,
+      "type": "cc4586fd-d67d-5954-b2b1-c9d08afe9722",
+      "title": "05  GPT-6.3 修中模",
+      "pos": [
+        887,
+        247
+      ],
+      "size": [
+        197,
+        120
+      ],
+      "order": 5,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "high 0",
+          "type": "STRING",
+          "link": 6
+        },
+        {
+          "name": "ref 0",
+          "type": "STRING",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "中面白模",
+          "type": "STRING",
+          "links": [
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "proxyWidgets": [],
+        "previewExposures": [],
+        "scInstruction": "高模对准低模。沿真实曲面比较并局部修补，制作人选版后再定形。"
+      },
+      "color": "#497866"
+    },
+    {
+      "id": 5,
+      "type": "d9b562d1-8ee7-5f31-b37b-478886a3237f",
+      "title": "06  分区皮肤精修",
+      "pos": [
+        1145,
+        22
+      ],
+      "size": [
+        190,
+        120
+      ],
+      "order": 6,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "肤色依据",
+          "type": "STRING",
+          "link": 3
+        },
+        {
+          "name": "中面白模",
+          "type": "STRING",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "皮肤材质",
+          "type": "STRING",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "proxyWidgets": [],
+        "previewExposures": [],
+        "scInstruction": "用彩色依据和已选白模上肤。先对齐机位，再分开处理底色、光泽与状态遮罩。"
+      },
+      "color": "#81614c"
+    },
+    {
+      "id": 6,
+      "type": "823462c8-40c7-50e5-94b6-08bb22e744a2",
+      "title": "07  五官与表情",
+      "pos": [
+        1145,
+        258
+      ],
+      "size": [
+        190,
+        106
+      ],
+      "order": 7,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "中面白模",
+          "type": "STRING",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "活动五官",
+          "type": "STRING",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "proxyWidgets": [],
+        "previewExposures": [],
+        "scInstruction": "在已选白模上复核鼻耳，分别制作活动眼、口腔和表情，保护大轮廓。"
+      },
+      "color": "#81614c"
+    },
+    {
+      "id": 7,
+      "type": "f5bf301e-06ce-5ad0-b5c7-9c7145094689",
+      "title": "08  眉须和头发",
+      "pos": [
+        1145,
+        493
+      ],
+      "size": [
+        190,
+        106
+      ],
+      "order": 8,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "中面白模",
+          "type": "STRING",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "独立毛发",
+          "type": "STRING",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "proxyWidgets": [],
+        "previewExposures": [],
+        "scInstruction": "按人物设定做眉须、头发与配饰。保留无发版本复看脸型。"
+      },
+      "color": "#81614c"
+    },
+    {
+      "id": 8,
+      "type": "ea115881-4113-5072-8c32-1840257b68ec",
+      "title": "09  总装与布光",
+      "pos": [
+        1398,
+        236
+      ],
+      "size": [
+        181,
+        142
+      ],
+      "order": 9,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "皮肤材质",
+          "type": "STRING",
+          "link": 11
+        },
+        {
+          "name": "活动五官",
+          "type": "STRING",
+          "link": 12
+        },
+        {
+          "name": "独立毛发",
+          "type": "STRING",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "同机位组",
+          "type": "STRING",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "proxyWidgets": [],
+        "previewExposures": [],
+        "scInstruction": "核对网格与材质版本，装入五官和毛发，保持机位一致，检查灯光与阴影。"
+      },
+      "color": "#776188"
+    },
+    {
+      "id": 9,
+      "type": "46bbf60b-b4e7-5173-bd36-cd50cde7b689",
+      "title": "10  返修与交付",
+      "pos": [
+        1637,
+        258
+      ],
+      "size": [
+        178,
+        106
+      ],
+      "order": 10,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "同机位组",
+          "type": "STRING",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "交付包",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "proxyWidgets": [],
+        "previewExposures": [],
+        "scInstruction": "先判明问题属于机位、网格、贴图还是光照。局部修复后按用途分版导出并回读。"
+      },
+      "color": "#497866"
+    }
+  ],
+  "links": [
+    [
+      1,
+      10,
+      0,
+      11,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      11,
+      1,
+      1,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      11,
+      0,
+      5,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      1,
+      0,
+      2,
+      0,
+      "STRING"
+    ],
+    [
+      5,
+      1,
+      0,
+      3,
+      0,
+      "STRING"
+    ],
+    [
+      6,
+      2,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      7,
+      3,
+      0,
+      4,
+      1,
+      "STRING"
+    ],
+    [
+      8,
+      4,
+      0,
+      5,
+      1,
+      "STRING"
+    ],
+    [
+      9,
+      4,
+      0,
+      6,
+      0,
+      "STRING"
+    ],
+    [
+      10,
+      4,
+      0,
+      7,
+      0,
+      "STRING"
+    ],
+    [
+      11,
+      5,
+      0,
+      8,
+      0,
+      "STRING"
+    ],
+    [
+      12,
+      6,
+      0,
+      8,
+      1,
+      "STRING"
+    ],
+    [
+      13,
+      7,
+      0,
+      8,
+      2,
+      "STRING"
+    ],
+    [
+      14,
+      8,
+      0,
+      9,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "人物设定与彩色原稿",
+      "bounding": [
+        -13,
+        -47,
+        416,
+        193
+      ],
+      "color": "#457567",
+      "font_size": 18,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "白模三视 → 双模 → 定形",
+      "bounding": [
+        410,
+        97,
+        691,
+        423
+      ],
+      "color": "#457567",
+      "font_size": 18,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "皮肤、五官与毛发",
+      "bounding": [
+        1129,
+        -30,
+        222,
+        653
+      ],
+      "color": "#457567",
+      "font_size": 18,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "合成与复核",
+      "bounding": [
+        1382,
+        183,
+        448,
+        237
+      ],
+      "color": "#457567",
+      "font_size": 18,
+      "flags": {}
+    }
+  ],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "174d635b-e15e-5650-9bdb-88a10c3edad7",
+        "name": "03  GPT Image 白模",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "inputs": [
+          {
+            "id": "9c60271d-e67a-59b2-881a-3e27d955387e",
+            "name": "彩色三视",
+            "type": "STRING",
+            "linkIds": [
+              8
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "f58e711e-695f-566b-9436-d233781cc1d1",
+            "name": "白模三视",
+            "type": "STRING",
+            "linkIds": [
+              7
+            ]
+          }
+        ],
+        "widgets": [],
+        "extra": {},
+        "links": [
+          {
+            "id": 1,
+            "origin_id": 101,
+            "origin_slot": 0,
+            "target_id": 102,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 2,
+            "origin_id": 101,
+            "origin_slot": 0,
+            "target_id": 103,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": 101,
+            "origin_slot": 0,
+            "target_id": 104,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 102,
+            "origin_slot": 0,
+            "target_id": 105,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 5,
+            "origin_id": 103,
+            "origin_slot": 0,
+            "target_id": 105,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 6,
+            "origin_id": 104,
+            "origin_slot": 0,
+            "target_id": 105,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 7,
+            "origin_id": 105,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 8,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 101,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 101,
+            "type": "SCDesktopStep",
+            "title": "接收选定的彩色三视",
+            "pos": [
+              0,
+              231
+            ],
+            "size": [
+              228,
+              120
+            ],
+            "order": 0,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "彩色三视",
+                "type": "STRING",
+                "link": 8
+              }
+            ],
+            "outputs": [
+              {
+                "name": "原图组",
+                "type": "STRING",
+                "links": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "逐张标眼角、鼻尖、唇角、耳屏、颏点与遮挡范围。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 102,
+            "type": "SCDesktopStep",
+            "title": "GPT Image · 正面白模",
+            "pos": [
+              298,
+              46
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 1,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "原图组",
+                "type": "STRING",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "name": "正面白模",
+                "type": "STRING",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "使用本角度的原始彩稿。保留实际构图，生成无发、无色、无纹理的哑光白模。"
+            },
+            "widgets_values": [
+              "使用本角度的原始彩稿。保留实际构图，生成无发、无色、无纹理的哑光白模。 单图输出，保留人物身份与当前机位。",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "出图要求": "使用本角度的原始彩稿。保留实际构图，生成无发、无色、无纹理的哑光白模。 单图输出，保留人物身份与当前机位。",
+              "选图记录": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 103,
+            "type": "SCDesktopStep",
+            "title": "GPT Image · 斜侧白模",
+            "pos": [
+              298,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 2,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "原图组",
+                "type": "STRING",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "斜侧白模",
+                "type": "STRING",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "使用本角度的原始彩稿。保留实际构图，生成无发、无色、无纹理的哑光白模。"
+            },
+            "widgets_values": [
+              "使用本角度的原始彩稿。保留实际构图，生成无发、无色、无纹理的哑光白模。 单图输出，保留人物身份与当前机位。",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "出图要求": "使用本角度的原始彩稿。保留实际构图，生成无发、无色、无纹理的哑光白模。 单图输出，保留人物身份与当前机位。",
+              "选图记录": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 104,
+            "type": "SCDesktopStep",
+            "title": "GPT Image · 侧面白模",
+            "pos": [
+              298,
+              394
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 3,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "原图组",
+                "type": "STRING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "侧面白模",
+                "type": "STRING",
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "使用本角度的原始彩稿。保留实际构图，生成无发、无色、无纹理的哑光白模。"
+            },
+            "widgets_values": [
+              "使用本角度的原始彩稿。保留实际构图，生成无发、无色、无纹理的哑光白模。 单图输出，保留人物身份与当前机位。",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "出图要求": "使用本角度的原始彩稿。保留实际构图，生成无发、无色、无纹理的哑光白模。 单图输出，保留人物身份与当前机位。",
+              "选图记录": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 105,
+            "type": "SCDesktopStep",
+            "title": "原图叠比 · 审白模图",
+            "pos": [
+              596,
+              198
+            ],
+            "size": [
+              228,
+              142
+            ],
+            "order": 4,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "正面白模",
+                "type": "STRING",
+                "link": 4
+              },
+              {
+                "name": "斜侧白模",
+                "type": "STRING",
+                "link": 5
+              },
+              {
+                "name": "侧面白模",
+                "type": "STRING",
+                "link": 6
+              }
+            ],
+            "outputs": [
+              {
+                "name": "白模三视",
+                "type": "STRING",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "等高叠比原图。若鼻翼遮挡、耳位、转角或年龄感改变，退回该张重做。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          }
+        ],
+        "groups": [],
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            231,
+            160,
+            82
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            894,
+            220,
+            160,
+            82
+          ]
+        },
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 105,
+          "lastLinkId": 8,
+          "lastRerouteId": 0
+        }
+      },
+      {
+        "id": "67a82088-4def-599e-808c-1c38f100a703",
+        "name": "04A  Tripo 高模",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "inputs": [
+          {
+            "id": "be41eed9-f83e-56a7-9fb1-459439e74296",
+            "name": "白模三视",
+            "type": "STRING",
+            "linkIds": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "b3ba61d0-f659-5d56-bb1f-99e7e0f9aa2a",
+            "name": "high 0",
+            "type": "STRING",
+            "linkIds": [
+              4
+            ]
+          }
+        ],
+        "widgets": [],
+        "extra": {},
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 201,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 2,
+            "origin_id": 201,
+            "origin_slot": 0,
+            "target_id": 202,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": 202,
+            "origin_slot": 0,
+            "target_id": 203,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 203,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 201,
+            "type": "SCDesktopStep",
+            "title": "Tripo · 图生高精白模",
+            "pos": [
+              230,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 0,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "白模三视",
+                "type": "STRING",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "name": "高精原件",
+                "type": "STRING",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "把选定的白模图交给三维生成工具，保存高精下载件、来源及参数。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#416e76"
+          },
+          {
+            "id": 202,
+            "type": "SCDesktopStep",
+            "title": "核对范围与单位",
+            "pos": [
+              528,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 1,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "高精原件",
+                "type": "STRING",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "高模统计",
+                "type": "STRING",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "分别统计头部与完整模型三角面，记录单位、朝向和缩放。"
+            },
+            "widgets_values": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "头部三角面": "",
+              "整件三角面": "",
+              "原始单位": "",
+              "备注": ""
+            },
+            "color": "#416e76"
+          },
+          {
+            "id": 203,
+            "type": "SCDesktopStep",
+            "title": "分离轮廓与表面噪声",
+            "pos": [
+              826,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 2,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "高模统计",
+                "type": "STRING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "high 0",
+                "type": "STRING",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "保留额颞、眼眶、鼻颊、下颌大弧，排除毛发凸纹和伪凹槽。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#416e76"
+          }
+        ],
+        "groups": [],
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            220,
+            160,
+            82
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1124,
+            220,
+            160,
+            82
+          ]
+        },
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 203,
+          "lastLinkId": 4,
+          "lastRerouteId": 0
+        }
+      },
+      {
+        "id": "7dbd74bd-ea8c-51af-8a82-8568fe35dd1e",
+        "name": "04B  Tripo 低模",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "inputs": [
+          {
+            "id": "d916a106-a4cc-5dc7-8de0-6e4e70630674",
+            "name": "白模三视",
+            "type": "STRING",
+            "linkIds": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "323467eb-c26d-5672-9ae3-5c7eaf8dc81b",
+            "name": "ref 0",
+            "type": "STRING",
+            "linkIds": [
+              4
+            ]
+          }
+        ],
+        "widgets": [],
+        "extra": {},
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 301,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 2,
+            "origin_id": 301,
+            "origin_slot": 0,
+            "target_id": 302,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": 302,
+            "origin_slot": 0,
+            "target_id": 303,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 303,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 301,
+            "type": "SCDesktopStep",
+            "title": "Tripo · 重拓扑与平滑",
+            "pos": [
+              230,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 0,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "白模三视",
+                "type": "STRING",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "name": "低面原件",
+                "type": "STRING",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "从同源任务保留重拓扑低面版，平滑时保护鼻翼、眼裂、唇缘。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#416e76"
+          },
+          {
+            "id": 302,
+            "type": "SCDesktopStep",
+            "title": "统计低模基线",
+            "pos": [
+              528,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 1,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "低面原件",
+                "type": "STRING",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "低模统计",
+                "type": "STRING",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "按相同范围记录三角面与顶点数，保存原始变换。"
+            },
+            "widgets_values": [
+              "",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "低模三角面": "",
+              "低模顶点": "",
+              "备注": ""
+            },
+            "color": "#416e76"
+          },
+          {
+            "id": 303,
+            "type": "SCDesktopStep",
+            "title": "限定增面与保护区",
+            "pos": [
+              826,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 2,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "低模统计",
+                "type": "STRING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "ref 0",
+                "type": "STRING",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "依据目标设备和景别设预算，为活动眼口留余量，锁住肩颈。"
+            },
+            "widgets_values": [
+              "",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "增面预算": "",
+              "保护区": "",
+              "备注": ""
+            },
+            "color": "#416e76"
+          }
+        ],
+        "groups": [],
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            220,
+            160,
+            82
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1124,
+            220,
+            160,
+            82
+          ]
+        },
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 303,
+          "lastLinkId": 4,
+          "lastRerouteId": 0
+        }
+      },
+      {
+        "id": "cc4586fd-d67d-5954-b2b1-c9d08afe9722",
+        "name": "05  GPT-6.3 修中模",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "inputs": [
+          {
+            "id": "a846044c-2095-5de0-8bda-e84eea963ada",
+            "name": "high 0",
+            "type": "STRING",
+            "linkIds": [
+              1
+            ]
+          },
+          {
+            "id": "c776c720-1a3f-52e8-9a42-39dcadeb4d00",
+            "name": "ref 0",
+            "type": "STRING",
+            "linkIds": [
+              2
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "ca870305-5978-53d6-be0b-6b599071e1b2",
+            "name": "中面白模",
+            "type": "STRING",
+            "linkIds": [
+              10
+            ]
+          }
+        ],
+        "widgets": [],
+        "extra": {},
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 401,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 2,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 401,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": 401,
+            "origin_slot": 0,
+            "target_id": 402,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 401,
+            "origin_slot": 0,
+            "target_id": 403,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 5,
+            "origin_id": 401,
+            "origin_slot": 0,
+            "target_id": 404,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 6,
+            "origin_id": 402,
+            "origin_slot": 0,
+            "target_id": 405,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 7,
+            "origin_id": 403,
+            "origin_slot": 0,
+            "target_id": 405,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 8,
+            "origin_id": 404,
+            "origin_slot": 0,
+            "target_id": 405,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 9,
+            "origin_id": 405,
+            "origin_slot": 0,
+            "target_id": 406,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 10,
+            "origin_id": 406,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 401,
+            "type": "SCDesktopStep",
+            "title": "双模配准 · 固定低模",
+            "pos": [
+              230,
+              209
+            ],
+            "size": [
+              228,
+              120
+            ],
+            "order": 0,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "high 0",
+                "type": "STRING",
+                "link": 1
+              },
+              {
+                "name": "ref 0",
+                "type": "STRING",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "同坐标双模",
+                "type": "STRING",
+                "links": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "固定低模，用旋转、平移和统一比例对准高模。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#497866"
+          },
+          {
+            "id": 402,
+            "type": "SCDesktopStep",
+            "title": "额颞与下颌剪影",
+            "pos": [
+              528,
+              46
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 1,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "同坐标双模",
+                "type": "STRING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "外轮廓",
+                "type": "STRING",
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "测额颞、下颌前弧与正面剪影，保护已吻合区域。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#497866"
+          },
+          {
+            "id": 403,
+            "type": "SCDesktopStep",
+            "title": "眉弓、下睑与眼下",
+            "pos": [
+              528,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 2,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "同坐标双模",
+                "type": "STRING",
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "name": "眼周弧",
+                "type": "STRING",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "比较眼眶、眉弓、睑缘的表面深度，分开判断阴影和几何。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#497866"
+          },
+          {
+            "id": 404,
+            "type": "SCDesktopStep",
+            "title": "鼻颊与鼻唇颏中线",
+            "pos": [
+              528,
+              394
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 3,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "同坐标双模",
+                "type": "STRING",
+                "link": 5
+              }
+            ],
+            "outputs": [
+              {
+                "name": "侧面弧",
+                "type": "STRING",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "取中线鼻唇颏截面与斜侧鼻颊过渡，排除遮挡样点。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#497866"
+          },
+          {
+            "id": 405,
+            "type": "SCDesktopStep",
+            "title": "分区补面 · 平顺过渡",
+            "pos": [
+              826,
+              198
+            ],
+            "size": [
+              228,
+              142
+            ],
+            "order": 4,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "外轮廓",
+                "type": "STRING",
+                "link": 6
+              },
+              {
+                "name": "眼周弧",
+                "type": "STRING",
+                "link": 7
+              },
+              {
+                "name": "侧面弧",
+                "type": "STRING",
+                "link": 8
+              }
+            ],
+            "outputs": [
+              {
+                "name": "修形候选",
+                "type": "STRING",
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "对误差区域局部补面并平顺衔接，重查预算、自交和破面。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#497866"
+          },
+          {
+            "id": 406,
+            "type": "SCDesktopStep",
+            "title": "三列对照 · 人工定版",
+            "pos": [
+              1124,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 5,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "修形候选",
+                "type": "STRING",
+                "link": 9
+              }
+            ],
+            "outputs": [
+              {
+                "name": "中面白模",
+                "type": "STRING",
+                "links": [
+                  10
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "同机位并排看低模、修后与高模。选版后冻结白模及回退文件。"
+            },
+            "widgets_values": [
+              "",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "定版文件": "",
+              "定版面数": "",
+              "备注": ""
+            },
+            "color": "#497866"
+          }
+        ],
+        "groups": [],
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            209,
+            160,
+            104
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1422,
+            220,
+            160,
+            82
+          ]
+        },
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 406,
+          "lastLinkId": 10,
+          "lastRerouteId": 0
+        }
+      },
+      {
+        "id": "d9b562d1-8ee7-5f31-b37b-478886a3237f",
+        "name": "06  分区皮肤精修",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "inputs": [
+          {
+            "id": "a858050f-31c4-5381-8a45-00737560c1a3",
+            "name": "肤色依据",
+            "type": "STRING",
+            "linkIds": [
+              13
+            ]
+          },
+          {
+            "id": "b510b06a-5eb4-58a1-8bb4-0653ccb2f73e",
+            "name": "中面白模",
+            "type": "STRING",
+            "linkIds": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "c3e2ee27-f449-5458-a278-78073d41bd41",
+            "name": "皮肤材质",
+            "type": "STRING",
+            "linkIds": [
+              12
+            ]
+          }
+        ],
+        "widgets": [],
+        "extra": {},
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 501,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 2,
+            "origin_id": 501,
+            "origin_slot": 0,
+            "target_id": 502,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": 501,
+            "origin_slot": 0,
+            "target_id": 503,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 502,
+            "origin_slot": 0,
+            "target_id": 504,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 5,
+            "origin_id": 503,
+            "origin_slot": 0,
+            "target_id": 504,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 6,
+            "origin_id": 504,
+            "origin_slot": 0,
+            "target_id": 505,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 7,
+            "origin_id": 504,
+            "origin_slot": 0,
+            "target_id": 506,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 8,
+            "origin_id": 504,
+            "origin_slot": 0,
+            "target_id": 507,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 9,
+            "origin_id": 505,
+            "origin_slot": 0,
+            "target_id": 508,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 10,
+            "origin_id": 506,
+            "origin_slot": 0,
+            "target_id": 508,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 11,
+            "origin_id": 507,
+            "origin_slot": 0,
+            "target_id": 508,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 12,
+            "origin_id": 508,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 13,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 501,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 501,
+            "type": "SCDesktopStep",
+            "title": "对齐彩稿与中面白模",
+            "pos": [
+              230,
+              220
+            ],
+            "size": [
+              228,
+              120
+            ],
+            "order": 0,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "肤色依据",
+                "type": "STRING",
+                "link": 13
+              },
+              {
+                "name": "中面白模",
+                "type": "STRING",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "name": "彩色机位",
+                "type": "STRING",
+                "links": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "用各张彩图独立求相机，标签角度仅供参考。"
+            },
+            "widgets_values": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "正面机位": "",
+              "斜侧机位": "",
+              "侧面机位": "",
+              "备注": ""
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 502,
+            "type": "SCDesktopStep",
+            "title": "UV 展开与接缝复核",
+            "pos": [
+              528,
+              133
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 1,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "彩色机位",
+                "type": "STRING",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "UV 图集",
+                "type": "STRING",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "检查眼睑、鼻翼与唇峰附近的 UV 畸变、重叠和接缝。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 503,
+            "type": "SCDesktopStep",
+            "title": "净肤底色与细节分离",
+            "pos": [
+              528,
+              307
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 2,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "彩色机位",
+                "type": "STRING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "净肤底色",
+                "type": "STRING",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "分离定向光影和场景妆效，保留真实肤色与毛孔。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 504,
+            "type": "SCDesktopStep",
+            "title": "多视投影 · 首次上肤",
+            "pos": [
+              826,
+              209
+            ],
+            "size": [
+              228,
+              120
+            ],
+            "order": 3,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "UV 图集",
+                "type": "STRING",
+                "link": 4
+              },
+              {
+                "name": "净肤底色",
+                "type": "STRING",
+                "link": 5
+              }
+            ],
+            "outputs": [
+              {
+                "name": "静态皮肤",
+                "type": "STRING",
+                "links": [
+                  6,
+                  7,
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "按遮挡和入射角融合多视图。上肤前后同角度比对白模。"
+            },
+            "widgets_values": [
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "贴图分辨率": "",
+              "备注": ""
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 505,
+            "type": "7c4838a1-c58b-5dcc-aaea-98115510e1c2",
+            "title": "A  肤色、毛孔与细纹",
+            "pos": [
+              1124,
+              46
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 4,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "静态皮肤",
+                "type": "STRING",
+                "link": 6
+              }
+            ],
+            "outputs": [
+              {
+                "name": "底色法线",
+                "type": "STRING",
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "从大色块到细节逐层处理，保护眼下过渡。",
+              "proxyWidgets": [],
+              "previewExposures": []
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 506,
+            "type": "e05f09c8-e17d-53e1-ae33-377a5c348ad2",
+            "title": "B  光泽、散射与眼唇",
+            "pos": [
+              1124,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 5,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "静态皮肤",
+                "type": "STRING",
+                "link": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "光泽响应",
+                "type": "STRING",
+                "links": [
+                  10
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "分别调粗糙度、局部反射、眼唇湿润和皮下散射。",
+              "proxyWidgets": [],
+              "previewExposures": []
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 507,
+            "type": "0c3c2eea-9ce1-5266-a3da-7d51ae06a26b",
+            "title": "C  污迹、油汗与泪液",
+            "pos": [
+              1124,
+              394
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 6,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "静态皮肤",
+                "type": "STRING",
+                "link": 8
+              }
+            ],
+            "outputs": [
+              {
+                "name": "状态遮罩",
+                "type": "STRING",
+                "links": [
+                  11
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "按场景选择污迹、油膜、汗珠与泪液，允许全部关闭。",
+              "proxyWidgets": [],
+              "previewExposures": []
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 508,
+            "type": "63881645-ed1a-5c96-856c-b0d7654457fb",
+            "title": "D  皮肤近景与换光验收",
+            "pos": [
+              1422,
+              198
+            ],
+            "size": [
+              228,
+              142
+            ],
+            "order": 7,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "底色法线",
+                "type": "STRING",
+                "link": 9
+              },
+              {
+                "name": "光泽响应",
+                "type": "STRING",
+                "link": 10
+              },
+              {
+                "name": "状态遮罩",
+                "type": "STRING",
+                "link": 11
+              }
+            ],
+            "outputs": [
+              {
+                "name": "皮肤材质",
+                "type": "STRING",
+                "links": [
+                  12
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "合成各通道后，核对近景、换光和常用景别。",
+              "proxyWidgets": [],
+              "previewExposures": []
+            },
+            "color": "#81614c"
+          }
+        ],
+        "groups": [],
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            220,
+            160,
+            104
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1720,
+            220,
+            160,
+            82
+          ]
+        },
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 508,
+          "lastLinkId": 13,
+          "lastRerouteId": 0
+        }
+      },
+      {
+        "id": "823462c8-40c7-50e5-94b6-08bb22e744a2",
+        "name": "07  五官与表情",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "inputs": [
+          {
+            "id": "2ba53496-d515-539d-a819-00948c0dae2a",
+            "name": "中面白模",
+            "type": "STRING",
+            "linkIds": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "93b3d643-c0da-5f25-9b44-319ae3db4475",
+            "name": "活动五官",
+            "type": "STRING",
+            "linkIds": [
+              9
+            ]
+          }
+        ],
+        "widgets": [],
+        "extra": {},
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 601,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 2,
+            "origin_id": 601,
+            "origin_slot": 0,
+            "target_id": 602,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": 601,
+            "origin_slot": 0,
+            "target_id": 603,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 601,
+            "origin_slot": 0,
+            "target_id": 604,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 5,
+            "origin_id": 602,
+            "origin_slot": 0,
+            "target_id": 605,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 6,
+            "origin_id": 603,
+            "origin_slot": 0,
+            "target_id": 605,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 7,
+            "origin_id": 604,
+            "origin_slot": 0,
+            "target_id": 605,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 8,
+            "origin_id": 605,
+            "origin_slot": 0,
+            "target_id": 606,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 9,
+            "origin_id": 606,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 601,
+            "type": "SCDesktopStep",
+            "title": "锁住大形 · 标记局部",
+            "pos": [
+              230,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 0,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "中面白模",
+                "type": "STRING",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "name": "局部基准",
+                "type": "STRING",
+                "links": [
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "标记眼裂、鼻翼、耳廓与口缝，保护外轮廓。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 602,
+            "type": "SCDesktopStep",
+            "title": "活动眼、虹膜与睑缘",
+            "pos": [
+              528,
+              46
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 1,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "局部基准",
+                "type": "STRING",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "眼组件",
+                "type": "STRING",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "核对活动眼、虹膜、角膜、上下睑、睫毛与泪线。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 603,
+            "type": "SCDesktopStep",
+            "title": "鼻梁、鼻翼与耳廓",
+            "pos": [
+              528,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 2,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "局部基准",
+                "type": "STRING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "鼻耳形体",
+                "type": "STRING",
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "调整鼻梁转折、鼻小柱、鼻翼入颊和耳轮耳屏。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 604,
+            "type": "SCDesktopStep",
+            "title": "人中、开唇与口腔",
+            "pos": [
+              528,
+              394
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 3,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "局部基准",
+                "type": "STRING",
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "name": "唇与口内",
+                "type": "STRING",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "拆口缝并处理湿唇、内壁、牙齿、牙龈与舌，检查穿插。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 605,
+            "type": "SCDesktopStep",
+            "title": "表情形态与眼口联动",
+            "pos": [
+              826,
+              198
+            ],
+            "size": [
+              228,
+              142
+            ],
+            "order": 4,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "眼组件",
+                "type": "STRING",
+                "link": 5
+              },
+              {
+                "name": "鼻耳形体",
+                "type": "STRING",
+                "link": 6
+              },
+              {
+                "name": "唇与口内",
+                "type": "STRING",
+                "link": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "表情组",
+                "type": "STRING",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "核对表情与眼口联动，保存中性基准。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 606,
+            "type": "SCDesktopStep",
+            "title": "眨眼与插值复核",
+            "pos": [
+              1124,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 5,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "表情组",
+                "type": "STRING",
+                "link": 8
+              }
+            ],
+            "outputs": [
+              {
+                "name": "活动五官",
+                "type": "STRING",
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "复看扫视、半闭眼和插值权重，排除漏瞳与翻面。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#81614c"
+          }
+        ],
+        "groups": [],
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            220,
+            160,
+            82
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1422,
+            220,
+            160,
+            82
+          ]
+        },
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 606,
+          "lastLinkId": 9,
+          "lastRerouteId": 0
+        }
+      },
+      {
+        "id": "f5bf301e-06ce-5ad0-b5c7-9c7145094689",
+        "name": "08  眉须和头发",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "inputs": [
+          {
+            "id": "d66b483b-ab12-5697-94af-30e04842035d",
+            "name": "中面白模",
+            "type": "STRING",
+            "linkIds": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "3d0262d5-394e-5d56-9d80-8722d57bbd96",
+            "name": "独立毛发",
+            "type": "STRING",
+            "linkIds": [
+              8
+            ]
+          }
+        ],
+        "widgets": [],
+        "extra": {},
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 701,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 2,
+            "origin_id": 701,
+            "origin_slot": 0,
+            "target_id": 702,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": 701,
+            "origin_slot": 0,
+            "target_id": 703,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 701,
+            "origin_slot": 0,
+            "target_id": 704,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 5,
+            "origin_id": 702,
+            "origin_slot": 0,
+            "target_id": 705,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 6,
+            "origin_id": 703,
+            "origin_slot": 0,
+            "target_id": 705,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 7,
+            "origin_id": 704,
+            "origin_slot": 0,
+            "target_id": 705,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 8,
+            "origin_id": 705,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 701,
+            "type": "SCDesktopStep",
+            "title": "校发际与附着区",
+            "pos": [
+              230,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 0,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "中面白模",
+                "type": "STRING",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "name": "根部定位",
+                "type": "STRING",
+                "links": [
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "用太阳穴、耳根与后颈确定发际和毛根落点。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 702,
+            "type": "SCDesktopStep",
+            "title": "眉、短须与面部绒毛",
+            "pos": [
+              528,
+              46
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 1,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "根部定位",
+                "type": "STRING",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "眉须绒毛",
+                "type": "STRING",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "按人设选择眉须与绒毛疏密，测试毛根随表情移动。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 703,
+            "type": "SCDesktopStep",
+            "title": "头发走向与体积",
+            "pos": [
+              528,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 2,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "根部定位",
+                "type": "STRING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "发型主体",
+                "type": "STRING",
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "沿发际和头型组织大束与碎发，核对背面形状。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 704,
+            "type": "SCDesktopStep",
+            "title": "发饰与材质",
+            "pos": [
+              528,
+              394
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 3,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "根部定位",
+                "type": "STRING",
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "name": "发饰定位",
+                "type": "STRING",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "按设定安装必要发饰，检查穿插与材质反射。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#81614c"
+          },
+          {
+            "id": 705,
+            "type": "SCDesktopStep",
+            "title": "独立挂接 · 四向复看",
+            "pos": [
+              826,
+              198
+            ],
+            "size": [
+              228,
+              142
+            ],
+            "order": 4,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "眉须绒毛",
+                "type": "STRING",
+                "link": 5
+              },
+              {
+                "name": "发型主体",
+                "type": "STRING",
+                "link": 6
+              },
+              {
+                "name": "发饰定位",
+                "type": "STRING",
+                "link": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "独立毛发",
+                "type": "STRING",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "前后左右看带发和无发版本，核对发根、鬓角和耳后。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#81614c"
+          }
+        ],
+        "groups": [],
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            220,
+            160,
+            82
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1124,
+            220,
+            160,
+            82
+          ]
+        },
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 705,
+          "lastLinkId": 8,
+          "lastRerouteId": 0
+        }
+      },
+      {
+        "id": "ea115881-4113-5072-8c32-1840257b68ec",
+        "name": "09  总装与布光",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "inputs": [
+          {
+            "id": "2116e478-6afa-599e-8cd0-8f6fec7c82d5",
+            "name": "皮肤材质",
+            "type": "STRING",
+            "linkIds": [
+              1
+            ]
+          },
+          {
+            "id": "2bb99369-417e-5cef-9326-09197c876265",
+            "name": "活动五官",
+            "type": "STRING",
+            "linkIds": [
+              2
+            ]
+          },
+          {
+            "id": "9b4423e4-e625-5cfe-b305-138438a06974",
+            "name": "独立毛发",
+            "type": "STRING",
+            "linkIds": [
+              3
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "d528e1ad-2be4-502e-ab34-adb463097d0f",
+            "name": "同机位组",
+            "type": "STRING",
+            "linkIds": [
+              11
+            ]
+          }
+        ],
+        "widgets": [],
+        "extra": {},
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 801,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 2,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 801,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 801,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 801,
+            "origin_slot": 0,
+            "target_id": 802,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 5,
+            "origin_id": 802,
+            "origin_slot": 0,
+            "target_id": 803,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 6,
+            "origin_id": 802,
+            "origin_slot": 0,
+            "target_id": 804,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 7,
+            "origin_id": 802,
+            "origin_slot": 0,
+            "target_id": 805,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 8,
+            "origin_id": 803,
+            "origin_slot": 0,
+            "target_id": 806,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 9,
+            "origin_id": 804,
+            "origin_slot": 0,
+            "target_id": 806,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 10,
+            "origin_id": 805,
+            "origin_slot": 0,
+            "target_id": 806,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 11,
+            "origin_id": 806,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 801,
+            "type": "SCDesktopStep",
+            "title": "核对版本 · 分层总装",
+            "pos": [
+              230,
+              198
+            ],
+            "size": [
+              228,
+              142
+            ],
+            "order": 0,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "皮肤材质",
+                "type": "STRING",
+                "link": 1
+              },
+              {
+                "name": "活动五官",
+                "type": "STRING",
+                "link": 2
+              },
+              {
+                "name": "独立毛发",
+                "type": "STRING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "完整胸像",
+                "type": "STRING",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "在同一版本上装配皮肤、眼口、眉须和发型。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#776188"
+          },
+          {
+            "id": 802,
+            "type": "SCDesktopStep",
+            "title": "中性棚灯 · 立体关系",
+            "pos": [
+              528,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 1,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "完整胸像",
+                "type": "STRING",
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "name": "中性棚灯",
+                "type": "STRING",
+                "links": [
+                  5,
+                  6,
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "锁住曝光与相机，逐个打开主光、辅光、轮廓、反弹与眼灯。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#776188"
+          },
+          {
+            "id": 803,
+            "type": "SCDesktopStep",
+            "title": "白模与皮肤同机位",
+            "pos": [
+              826,
+              46
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 2,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "中性棚灯",
+                "type": "STRING",
+                "link": 5
+              }
+            ],
+            "outputs": [
+              {
+                "name": "材质对比",
+                "type": "STRING",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "切换白模与上肤，排查被画进底色的阴影。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#776188"
+          },
+          {
+            "id": 804,
+            "type": "SCDesktopStep",
+            "title": "左右换光 · 区分投影",
+            "pos": [
+              826,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 3,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "中性棚灯",
+                "type": "STRING",
+                "link": 6
+              }
+            ],
+            "outputs": [
+              {
+                "name": "方向对比",
+                "type": "STRING",
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "镜像灯位检查固定暗线与移动阴影，回看截面。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#776188"
+          },
+          {
+            "id": 805,
+            "type": "SCDesktopStep",
+            "title": "冷暖灯与六种表情",
+            "pos": [
+              826,
+              394
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 4,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "中性棚灯",
+                "type": "STRING",
+                "link": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "表情对比",
+                "type": "STRING",
+                "links": [
+                  10
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "保持表情权重一致，比较暖光和冷光下的肤色与高光。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#776188"
+          },
+          {
+            "id": 806,
+            "type": "SCDesktopStep",
+            "title": "判定归因 · 标出返修区",
+            "pos": [
+              1124,
+              198
+            ],
+            "size": [
+              228,
+              142
+            ],
+            "order": 5,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "材质对比",
+                "type": "STRING",
+                "link": 8
+              },
+              {
+                "name": "方向对比",
+                "type": "STRING",
+                "link": 9
+              },
+              {
+                "name": "表情对比",
+                "type": "STRING",
+                "link": 10
+              }
+            ],
+            "outputs": [
+              {
+                "name": "同机位组",
+                "type": "STRING",
+                "links": [
+                  11
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "比例错回相机，肤色回贴图，穿插回组件，真实折面交给局部返修。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#776188"
+          }
+        ],
+        "groups": [],
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            198,
+            160,
+            126
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1422,
+            220,
+            160,
+            82
+          ]
+        },
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 806,
+          "lastLinkId": 11,
+          "lastRerouteId": 0
+        }
+      },
+      {
+        "id": "46bbf60b-b4e7-5173-bd36-cd50cde7b689",
+        "name": "10  返修与交付",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "inputs": [
+          {
+            "id": "21d8481d-6a43-5f45-9f30-94ecf66020a5",
+            "name": "同机位组",
+            "type": "STRING",
+            "linkIds": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "6e84f246-0c6a-5743-a4cf-54217920f0dd",
+            "name": "交付包",
+            "type": "STRING",
+            "linkIds": [
+              8
+            ]
+          }
+        ],
+        "widgets": [],
+        "extra": {},
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 901,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 2,
+            "origin_id": 901,
+            "origin_slot": 0,
+            "target_id": 902,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": 902,
+            "origin_slot": 0,
+            "target_id": 903,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 902,
+            "origin_slot": 0,
+            "target_id": 904,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 5,
+            "origin_id": 903,
+            "origin_slot": 0,
+            "target_id": 905,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 6,
+            "origin_id": 904,
+            "origin_slot": 0,
+            "target_id": 905,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 7,
+            "origin_id": 905,
+            "origin_slot": 0,
+            "target_id": 906,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 8,
+            "origin_id": 906,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 901,
+            "type": "SCDesktopStep",
+            "title": "定位异常与返修范围",
+            "pos": [
+              230,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 0,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "同机位组",
+                "type": "STRING",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "name": "局部范围",
+                "type": "STRING",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "标注异常区域，核对灰模、上肤、左右光和曲面截线。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#497866"
+          },
+          {
+            "id": 902,
+            "type": "SCDesktopStep",
+            "title": "限区修形与边界保护",
+            "pos": [
+              528,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 1,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "局部范围",
+                "type": "STRING",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "校正中性脸",
+                "type": "STRING",
+                "links": [
+                  3,
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "仅修确认有误的区域，遮罩平滑衰减并保护相邻结构。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#497866"
+          },
+          {
+            "id": 903,
+            "type": "SCDesktopStep",
+            "title": "形态键与绒毛随动",
+            "pos": [
+              826,
+              133
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 2,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "校正中性脸",
+                "type": "STRING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "同步检查",
+                "type": "STRING",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "同步到形态键与毛根，检查拓扑、UV 和贴图。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#497866"
+          },
+          {
+            "id": 904,
+            "type": "SCDesktopStep",
+            "title": "换光与复拍对照",
+            "pos": [
+              826,
+              307
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 3,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "校正中性脸",
+                "type": "STRING",
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "name": "复拍检查",
+                "type": "STRING",
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "同机位复看修前修后，保留自然阴影和真实边界。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#497866"
+          },
+          {
+            "id": 905,
+            "type": "SCDesktopStep",
+            "title": "全精与轻量 · 分版导出",
+            "pos": [
+              1124,
+              209
+            ],
+            "size": [
+              228,
+              120
+            ],
+            "order": 4,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "同步检查",
+                "type": "STRING",
+                "link": 5
+              },
+              {
+                "name": "复拍检查",
+                "type": "STRING",
+                "link": 6
+              }
+            ],
+            "outputs": [
+              {
+                "name": "四件模型",
+                "type": "STRING",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "按需求导出母版、白模、完整与轻量版本，分开记面数。"
+            },
+            "widgets_values": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "主脸面数": "",
+              "轻量面数": "",
+              "带发面数": "",
+              "备注": ""
+            },
+            "color": "#497866"
+          },
+          {
+            "id": 906,
+            "type": "SCDesktopStep",
+            "title": "重开核验 · 人工验收",
+            "pos": [
+              1422,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 5,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "四件模型",
+                "type": "STRING",
+                "link": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "交付包",
+                "type": "STRING",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "重新打开模型，核对部件、材质、形态键与面数，交给制作人验收。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#497866"
+          }
+        ],
+        "groups": [],
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            220,
+            160,
+            82
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1720,
+            220,
+            160,
+            82
+          ]
+        },
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 906,
+          "lastLinkId": 8,
+          "lastRerouteId": 0
+        }
+      },
+      {
+        "id": "0ce3fdfb-789f-5159-9cbf-bec4cad5be02",
+        "name": "01  定人设",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "704bed99-0164-55ed-b3ca-f1939bec7491",
+            "name": "人设卡",
+            "type": "STRING",
+            "linkIds": [
+              7
+            ]
+          }
+        ],
+        "widgets": [],
+        "extra": {},
+        "links": [
+          {
+            "id": 1,
+            "origin_id": 1001,
+            "origin_slot": 0,
+            "target_id": 1002,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 2,
+            "origin_id": 1001,
+            "origin_slot": 0,
+            "target_id": 1003,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": 1001,
+            "origin_slot": 0,
+            "target_id": 1004,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 1002,
+            "origin_slot": 0,
+            "target_id": 1005,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 5,
+            "origin_id": 1003,
+            "origin_slot": 0,
+            "target_id": 1005,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 6,
+            "origin_id": 1004,
+            "origin_slot": 0,
+            "target_id": 1005,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 7,
+            "origin_id": 1005,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 1001,
+            "type": "SCDesktopStep",
+            "title": "人物身份与时代",
+            "pos": [
+              0,
+              231
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 0,
+            "mode": 0,
+            "flags": {},
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "角色定位",
+                "type": "STRING",
+                "links": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "记录姓名、年龄、时代、生活环境和中性神态。"
+            },
+            "widgets_values": [
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "姓名": "",
+              "年龄": "",
+              "背景与身份": "",
+              "气质": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 1002,
+            "type": "SCDesktopStep",
+            "title": "脸型与辨识特征",
+            "pos": [
+              298,
+              46
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 1,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "角色定位",
+                "type": "STRING",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "name": "五官比例",
+                "type": "STRING",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "固定脸型、眼裂、眉眼距、鼻翼宽度、唇峰与颌角，保留真实不对称。"
+            },
+            "widgets_values": [
+              "",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "五官特征": "",
+              "保留的不对称": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 1003,
+            "type": "SCDesktopStep",
+            "title": "肤色、年龄与生活痕迹",
+            "pos": [
+              298,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 2,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "角色定位",
+                "type": "STRING",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "肤色设定",
+                "type": "STRING",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "明确肤色、年龄感、日晒、须根及可开关的环境痕迹。"
+            },
+            "widgets_values": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "肤色": "",
+              "年龄特征": "",
+              "场景状态": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 1004,
+            "type": "SCDesktopStep",
+            "title": "发型、衣领与剪影",
+            "pos": [
+              298,
+              394
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 3,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "角色定位",
+                "type": "STRING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "外观设定",
+                "type": "STRING",
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "确定发色、发际、发型、配饰和衣领轮廓，核对时代与身份。"
+            },
+            "widgets_values": [
+              "",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "发型与配饰": "",
+              "衣领": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 1005,
+            "type": "SCDesktopStep",
+            "title": "人设定稿 · 交给彩稿",
+            "pos": [
+              596,
+              198
+            ],
+            "size": [
+              228,
+              142
+            ],
+            "order": 4,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "五官比例",
+                "type": "STRING",
+                "link": 4
+              },
+              {
+                "name": "肤色设定",
+                "type": "STRING",
+                "link": 5
+              },
+              {
+                "name": "外观设定",
+                "type": "STRING",
+                "link": 6
+              }
+            ],
+            "outputs": [
+              {
+                "name": "人设卡",
+                "type": "STRING",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "将固定项和可变项分开，确认人设后开始彩稿。"
+            },
+            "widgets_values": [
+              "",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "固定特征": "",
+              "可变状态": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          }
+        ],
+        "groups": [],
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            231,
+            160,
+            60
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            894,
+            220,
+            160,
+            82
+          ]
+        },
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 1005,
+          "lastLinkId": 7,
+          "lastRerouteId": 0
+        }
+      },
+      {
+        "id": "e0629df3-a3d3-57f2-9f52-9d44a68b8eb4",
+        "name": "02  GPT Image 彩稿",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "inputs": [
+          {
+            "id": "3aa946db-fbb1-5768-8cb9-ed18a9864dba",
+            "name": "人设卡",
+            "type": "STRING",
+            "linkIds": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "9d17d5a5-b1a5-5e81-8038-1e16292ed72c",
+            "name": "肤色依据",
+            "type": "STRING",
+            "linkIds": [
+              9
+            ]
+          },
+          {
+            "id": "17888169-38f2-5137-87e8-b5940796dbe1",
+            "name": "彩色三视",
+            "type": "STRING",
+            "linkIds": [
+              8
+            ]
+          }
+        ],
+        "widgets": [],
+        "extra": {},
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 1101,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 2,
+            "origin_id": 1101,
+            "origin_slot": 0,
+            "target_id": 1102,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": 1101,
+            "origin_slot": 0,
+            "target_id": 1103,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 1101,
+            "origin_slot": 0,
+            "target_id": 1104,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 5,
+            "origin_id": 1102,
+            "origin_slot": 0,
+            "target_id": 1105,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 6,
+            "origin_id": 1103,
+            "origin_slot": 0,
+            "target_id": 1105,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 7,
+            "origin_id": 1104,
+            "origin_slot": 0,
+            "target_id": 1105,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 8,
+            "origin_id": 1105,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 9,
+            "origin_id": 1105,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 1101,
+            "type": "SCDesktopStep",
+            "title": "GPT Image · 彩色正面",
+            "pos": [
+              230,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 0,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "人设卡",
+                "type": "STRING",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "name": "彩色正面",
+                "type": "STRING",
+                "links": [
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "按人设生成单张彩色正面，先选定年龄感、脸型和五官。"
+            },
+            "widgets_values": [
+              "按人设生成单张彩色正面，先选定年龄感、脸型和五官。 单图输出，保留人物身份与当前机位。",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "出图要求": "按人设生成单张彩色正面，先选定年龄感、脸型和五官。 单图输出，保留人物身份与当前机位。",
+              "选图记录": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 1102,
+            "type": "SCDesktopStep",
+            "title": "GPT Image · 彩色斜侧",
+            "pos": [
+              528,
+              46
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 1,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "彩色正面",
+                "type": "STRING",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "彩色斜侧",
+                "type": "STRING",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "以正面身份为依据补斜侧，记录远眼可见范围及耳位。"
+            },
+            "widgets_values": [
+              "以正面身份为依据补斜侧，记录远眼可见范围及耳位。 单图输出，保留人物身份与当前机位。",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "出图要求": "以正面身份为依据补斜侧，记录远眼可见范围及耳位。 单图输出，保留人物身份与当前机位。",
+              "选图记录": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 1103,
+            "type": "SCDesktopStep",
+            "title": "GPT Image · 彩色侧面",
+            "pos": [
+              528,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 2,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "彩色正面",
+                "type": "STRING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "彩色侧面",
+                "type": "STRING",
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "保持同一人，观察额、鼻、唇、颏的侧面连续线。"
+            },
+            "widgets_values": [
+              "保持同一人，观察额、鼻、唇、颏的侧面连续线。 单图输出，保留人物身份与当前机位。",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "出图要求": "保持同一人，观察额、鼻、唇、颏的侧面连续线。 单图输出，保留人物身份与当前机位。",
+              "选图记录": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 1104,
+            "type": "SCDesktopStep",
+            "title": "彩色近景 · 肤质依据",
+            "pos": [
+              528,
+              394
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 3,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "彩色正面",
+                "type": "STRING",
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "name": "肤色细节",
+                "type": "STRING",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "保留高清肤质依据。另备去妆效的净肤图，禁止美白磨皮。"
+            },
+            "widgets_values": [
+              "保留高清肤质依据。另备去妆效的净肤图，禁止美白磨皮。 单图输出，保留人物身份与当前机位。",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "出图要求": "保留高清肤质依据。另备去妆效的净肤图，禁止美白磨皮。 单图输出，保留人物身份与当前机位。",
+              "选图记录": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 1105,
+            "type": "SCDesktopStep",
+            "title": "彩稿选版 · 分两路保存",
+            "pos": [
+              826,
+              198
+            ],
+            "size": [
+              228,
+              142
+            ],
+            "order": 4,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "彩色斜侧",
+                "type": "STRING",
+                "link": 5
+              },
+              {
+                "name": "彩色侧面",
+                "type": "STRING",
+                "link": 6
+              },
+              {
+                "name": "肤色细节",
+                "type": "STRING",
+                "link": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "肤色依据",
+                "type": "STRING",
+                "links": [
+                  9
+                ]
+              },
+              {
+                "name": "彩色三视",
+                "type": "STRING",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "审人设和三视一致性，按机位存档，肤色图另交给皮肤分支。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          }
+        ],
+        "groups": [],
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            220,
+            160,
+            82
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1124,
+            209,
+            160,
+            104
+          ]
+        },
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 1105,
+          "lastLinkId": 9,
+          "lastRerouteId": 0
+        }
+      },
+      {
+        "id": "7c4838a1-c58b-5dcc-aaea-98115510e1c2",
+        "name": "A  肤色、毛孔与细纹",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "inputs": [
+          {
+            "id": "80d3a93a-a82e-5fa5-8c25-53292a252f01",
+            "name": "静态皮肤",
+            "type": "STRING",
+            "linkIds": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "9070b5ad-599b-5868-9d16-88d5193fa9b1",
+            "name": "底色法线",
+            "type": "STRING",
+            "linkIds": [
+              8
+            ]
+          }
+        ],
+        "widgets": [],
+        "extra": {},
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 50501,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 2,
+            "origin_id": 50501,
+            "origin_slot": 0,
+            "target_id": 50502,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": 50501,
+            "origin_slot": 0,
+            "target_id": 50503,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 50501,
+            "origin_slot": 0,
+            "target_id": 50504,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 5,
+            "origin_id": 50502,
+            "origin_slot": 0,
+            "target_id": 50505,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 6,
+            "origin_id": 50503,
+            "origin_slot": 0,
+            "target_id": 50505,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 7,
+            "origin_id": 50504,
+            "origin_slot": 0,
+            "target_id": 50505,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 8,
+            "origin_id": 50505,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 50501,
+            "type": "SCDesktopStep",
+            "title": "净肤校色 · 留住年龄感",
+            "pos": [
+              230,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 0,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "静态皮肤",
+                "type": "STRING",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "name": "净肤基准",
+                "type": "STRING",
+                "links": [
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "关闭妆效，对照净肤近照校额、颊、颈侧大色差。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50502,
+            "type": "SCDesktopStep",
+            "title": "血色、日晒与稀疏色斑",
+            "pos": [
+              528,
+              46
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 1,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "净肤基准",
+                "type": "STRING",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "色素变化",
+                "type": "STRING",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "日晒差、鼻翼血色和细小色斑分尺度处理。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50503,
+            "type": "SCDesktopStep",
+            "title": "鼻头、鼻翼与面颊毛孔",
+            "pos": [
+              528,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 2,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "净肤基准",
+                "type": "STRING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "毛孔层",
+                "type": "STRING",
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "分区控制鼻尖、内颊、外颊、眼下毛孔密度，避免均匀砂点。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50504,
+            "type": "SCDesktopStep",
+            "title": "额纹、下睑与唇纹",
+            "pos": [
+              528,
+              394
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 3,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "净肤基准",
+                "type": "STRING",
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "name": "细纹层",
+                "type": "STRING",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "顺肌理组织额纹、浅睑纹和纵向唇纹，避免刻出眼下深沟。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50505,
+            "type": "SCDesktopStep",
+            "title": "底色与微法线分开验",
+            "pos": [
+              826,
+              198
+            ],
+            "size": [
+              228,
+              142
+            ],
+            "order": 4,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "色素变化",
+                "type": "STRING",
+                "link": 5
+              },
+              {
+                "name": "毛孔层",
+                "type": "STRING",
+                "link": 6
+              },
+              {
+                "name": "细纹层",
+                "type": "STRING",
+                "link": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "底色法线",
+                "type": "STRING",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "先看纯底色，再开微法线扫光，常用景别不得发砂。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          }
+        ],
+        "groups": [],
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            220,
+            160,
+            82
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1124,
+            220,
+            160,
+            82
+          ]
+        },
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 50505,
+          "lastLinkId": 8,
+          "lastRerouteId": 0
+        }
+      },
+      {
+        "id": "e05f09c8-e17d-53e1-ae33-377a5c348ad2",
+        "name": "B  光泽、散射与眼唇",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "inputs": [
+          {
+            "id": "89ac3b01-ac5b-5eb6-a247-86908ba14296",
+            "name": "静态皮肤",
+            "type": "STRING",
+            "linkIds": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "0055a7b7-0f7f-5337-b942-c3cf6722bdfb",
+            "name": "光泽响应",
+            "type": "STRING",
+            "linkIds": [
+              8
+            ]
+          }
+        ],
+        "widgets": [],
+        "extra": {},
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 50601,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 2,
+            "origin_id": 50601,
+            "origin_slot": 0,
+            "target_id": 50602,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": 50601,
+            "origin_slot": 0,
+            "target_id": 50603,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 50601,
+            "origin_slot": 0,
+            "target_id": 50604,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 5,
+            "origin_id": 50602,
+            "origin_slot": 0,
+            "target_id": 50605,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 6,
+            "origin_id": 50603,
+            "origin_slot": 0,
+            "target_id": 50605,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 7,
+            "origin_id": 50604,
+            "origin_slot": 0,
+            "target_id": 50605,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 8,
+            "origin_id": 50605,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 50601,
+            "type": "SCDesktopStep",
+            "title": "建立干净皮肤基准",
+            "pos": [
+              230,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 0,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "静态皮肤",
+                "type": "STRING",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "name": "基础材质",
+                "type": "STRING",
+                "links": [
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "关闭附加状态，用中性光看干净皮肤的反射。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50602,
+            "type": "SCDesktopStep",
+            "title": "额头、鼻梁与鼻尖",
+            "pos": [
+              528,
+              46
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 1,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "基础材质",
+                "type": "STRING",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "额鼻光泽",
+                "type": "STRING",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "对比额、眉心、鼻梁、鼻尖、鼻翼的高光范围。"
+            },
+            "widgets_values": [
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "眉心": "",
+              "鼻梁": "",
+              "鼻尖": "",
+              "鼻翼": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50603,
+            "type": "SCDesktopStep",
+            "title": "面颊、下睑、下颌与唇",
+            "pos": [
+              528,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 2,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "基础材质",
+                "type": "STRING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "颊唇光泽",
+                "type": "STRING",
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "区分面颊、下睑皮肤、湿睑缘、唇部和下颌的干湿差。"
+            },
+            "widgets_values": [
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "面颊": "",
+              "下睑": "",
+              "下颌": "",
+              "下唇": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50604,
+            "type": "SCDesktopStep",
+            "title": "耳廓、鼻翼与皮下散射",
+            "pos": [
+              528,
+              394
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 3,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "基础材质",
+                "type": "STRING",
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "name": "薄皮透光",
+                "type": "STRING",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "按模型尺寸调薄皮透光，耳缘透亮但保留骨相。"
+            },
+            "widgets_values": [
+              "",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "散射尺度": "",
+              "半径 RGB": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50605,
+            "type": "SCDesktopStep",
+            "title": "左右扫光 · 查塑料感",
+            "pos": [
+              826,
+              198
+            ],
+            "size": [
+              228,
+              142
+            ],
+            "order": 4,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "额鼻光泽",
+                "type": "STRING",
+                "link": 5
+              },
+              {
+                "name": "颊唇光泽",
+                "type": "STRING",
+                "link": 6
+              },
+              {
+                "name": "薄皮透光",
+                "type": "STRING",
+                "link": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "光泽响应",
+                "type": "STRING",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "左右扫光，检查高光随灯移动而皮纹保持原位。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          }
+        ],
+        "groups": [],
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            220,
+            160,
+            82
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1124,
+            220,
+            160,
+            82
+          ]
+        },
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 50605,
+          "lastLinkId": 8,
+          "lastRerouteId": 0
+        }
+      },
+      {
+        "id": "0c3c2eea-9ce1-5266-a3da-7d51ae06a26b",
+        "name": "C  污迹、油汗与泪液",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "inputs": [
+          {
+            "id": "a2b72870-e265-579d-ad33-559455fc80e0",
+            "name": "静态皮肤",
+            "type": "STRING",
+            "linkIds": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "afd4f8e1-7d05-51bc-9389-b9ffde5ee2cc",
+            "name": "状态遮罩",
+            "type": "STRING",
+            "linkIds": [
+              9
+            ]
+          }
+        ],
+        "widgets": [],
+        "extra": {},
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 50701,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 2,
+            "origin_id": 50701,
+            "origin_slot": 0,
+            "target_id": 50702,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": 50701,
+            "origin_slot": 0,
+            "target_id": 50703,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 50701,
+            "origin_slot": 0,
+            "target_id": 50704,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 5,
+            "origin_id": 50702,
+            "origin_slot": 0,
+            "target_id": 50705,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 6,
+            "origin_id": 50703,
+            "origin_slot": 0,
+            "target_id": 50705,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 7,
+            "origin_id": 50704,
+            "origin_slot": 0,
+            "target_id": 50705,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 8,
+            "origin_id": 50705,
+            "origin_slot": 0,
+            "target_id": 50706,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 9,
+            "origin_id": 50706,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 50701,
+            "type": "SCDesktopStep",
+            "title": "分区遮罩 · 保护五官",
+            "pos": [
+              230,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 0,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "静态皮肤",
+                "type": "STRING",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "name": "场景遮罩",
+                "type": "STRING",
+                "links": [
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "单独保留污迹、油膜、水分和泪液遮罩，避免投到背面。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50702,
+            "type": "SCDesktopStep",
+            "title": "环境污迹与灰尘",
+            "pos": [
+              528,
+              46
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 1,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "场景遮罩",
+                "type": "STRING",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "烟灰层",
+                "type": "STRING",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "按人物状态局部加灰尘，保留肤色变化，不要连成眼袋。"
+            },
+            "widgets_values": [
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "状态强度": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50703,
+            "type": "SCDesktopStep",
+            "title": "油点与油膜",
+            "pos": [
+              528,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 2,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "场景遮罩",
+                "type": "STRING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "油点层",
+                "type": "STRING",
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "按场景添加稀疏油点，保留高光变化。"
+            },
+            "widgets_values": [
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "状态强度": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50704,
+            "type": "SCDesktopStep",
+            "title": "薄汗膜与零星汗珠",
+            "pos": [
+              528,
+              394
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 3,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "场景遮罩",
+                "type": "STRING",
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "name": "水分层",
+                "type": "STRING",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "分开处理薄汗膜与稀疏汗珠，保护眉毛和眼球。"
+            },
+            "widgets_values": [
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "状态强度": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50705,
+            "type": "SCDesktopStep",
+            "title": "泪线与含泪表情",
+            "pos": [
+              826,
+              198
+            ],
+            "size": [
+              228,
+              142
+            ],
+            "order": 4,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "烟灰层",
+                "type": "STRING",
+                "link": 5
+              },
+              {
+                "name": "油点层",
+                "type": "STRING",
+                "link": 6
+              },
+              {
+                "name": "水分层",
+                "type": "STRING",
+                "link": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "泪液层",
+                "type": "STRING",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "中性时关闭额外泪液，检查含泪、眨眼与扫视。"
+            },
+            "widgets_values": [
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "状态强度": "",
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50706,
+            "type": "SCDesktopStep",
+            "title": "逐层开关 · 复合妆效",
+            "pos": [
+              1124,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 5,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "泪液层",
+                "type": "STRING",
+                "link": 8
+              }
+            ],
+            "outputs": [
+              {
+                "name": "状态遮罩",
+                "type": "STRING",
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "关闭所有效果，逐一开关对照，再看合成状态。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          }
+        ],
+        "groups": [],
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            220,
+            160,
+            82
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1422,
+            220,
+            160,
+            82
+          ]
+        },
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 50706,
+          "lastLinkId": 9,
+          "lastRerouteId": 0
+        }
+      },
+      {
+        "id": "63881645-ed1a-5c96-856c-b0d7654457fb",
+        "name": "D  皮肤近景与换光验收",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "inputs": [
+          {
+            "id": "1f0721da-a3ed-5047-ba2f-02f5c0965a12",
+            "name": "底色法线",
+            "type": "STRING",
+            "linkIds": [
+              1
+            ]
+          },
+          {
+            "id": "1312b8a1-5b9e-5e82-8d89-bac4335d7536",
+            "name": "光泽响应",
+            "type": "STRING",
+            "linkIds": [
+              2
+            ]
+          },
+          {
+            "id": "ba161cc4-021d-57a3-b216-8d86e8ffb65c",
+            "name": "状态遮罩",
+            "type": "STRING",
+            "linkIds": [
+              3
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "3f7be535-bfe6-5a45-8e89-bf24bd4f727b",
+            "name": "皮肤材质",
+            "type": "STRING",
+            "linkIds": [
+              10
+            ]
+          }
+        ],
+        "widgets": [],
+        "extra": {},
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 50801,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 2,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 50801,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 50801,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 50801,
+            "origin_slot": 0,
+            "target_id": 50802,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 5,
+            "origin_id": 50801,
+            "origin_slot": 0,
+            "target_id": 50803,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 6,
+            "origin_id": 50801,
+            "origin_slot": 0,
+            "target_id": 50804,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 7,
+            "origin_id": 50802,
+            "origin_slot": 0,
+            "target_id": 50805,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 8,
+            "origin_id": 50803,
+            "origin_slot": 0,
+            "target_id": 50805,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 9,
+            "origin_id": 50804,
+            "origin_slot": 0,
+            "target_id": 50805,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 10,
+            "origin_id": 50805,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "nodes": [
+          {
+            "id": 50801,
+            "type": "SCDesktopStep",
+            "title": "装配并核对材质通道",
+            "pos": [
+              230,
+              198
+            ],
+            "size": [
+              228,
+              142
+            ],
+            "order": 0,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "底色法线",
+                "type": "STRING",
+                "link": 1
+              },
+              {
+                "name": "光泽响应",
+                "type": "STRING",
+                "link": 2
+              },
+              {
+                "name": "状态遮罩",
+                "type": "STRING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "皮肤合成",
+                "type": "STRING",
+                "links": [
+                  4,
+                  5,
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "底色按 sRGB，数据贴图按非颜色读取。核对接缝和遮罩。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50802,
+            "type": "SCDesktopStep",
+            "title": "近景 · 四区同倍率",
+            "pos": [
+              528,
+              46
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 1,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "皮肤合成",
+                "type": "STRING",
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "name": "局部复核",
+                "type": "STRING",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "同倍率查看额、鼻、颊、唇的纹理分布。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50803,
+            "type": "SCDesktopStep",
+            "title": "换光 · 白模和皮肤",
+            "pos": [
+              528,
+              220
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 2,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "皮肤合成",
+                "type": "STRING",
+                "link": 5
+              }
+            ],
+            "outputs": [
+              {
+                "name": "阴影复核",
+                "type": "STRING",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "对照白模与上肤，换光后确认暗线来自几何还是材质。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50804,
+            "type": "SCDesktopStep",
+            "title": "远近景 · 冷光和暖火",
+            "pos": [
+              528,
+              394
+            ],
+            "size": [
+              228,
+              110
+            ],
+            "order": 3,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "皮肤合成",
+                "type": "STRING",
+                "link": 6
+              }
+            ],
+            "outputs": [
+              {
+                "name": "整脸复核",
+                "type": "STRING",
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "比较近景和胸像距离，检查冷暖灯下的肤色及光泽。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          },
+          {
+            "id": 50805,
+            "type": "SCDesktopStep",
+            "title": "保留参数 · 交付总装",
+            "pos": [
+              826,
+              198
+            ],
+            "size": [
+              228,
+              142
+            ],
+            "order": 4,
+            "mode": 0,
+            "flags": {},
+            "inputs": [
+              {
+                "name": "局部复核",
+                "type": "STRING",
+                "link": 7
+              },
+              {
+                "name": "阴影复核",
+                "type": "STRING",
+                "link": 8
+              },
+              {
+                "name": "整脸复核",
+                "type": "STRING",
+                "link": 9
+              }
+            ],
+            "outputs": [
+              {
+                "name": "皮肤材质",
+                "type": "STRING",
+                "links": [
+                  10
+                ]
+              }
+            ],
+            "properties": {
+              "scInstruction": "交付材质、遮罩、贴图和同机位对照，记录简化版差异。"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "备注": ""
+            },
+            "color": "#436b82"
+          }
+        ],
+        "groups": [],
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            198,
+            160,
+            126
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1124,
+            220,
+            160,
+            82
+          ]
+        },
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 50805,
+          "lastLinkId": 10,
+          "lastRerouteId": 0
+        }
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "baseline": "1.0"
+  },
+  "version": 0.4
+}
